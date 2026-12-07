@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 시작 페이지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 조용하고 따뜻한 아침 인사
+   IDEA: 창밖 하늘 — 시간대에 따라 배경 하늘색이 바뀜
+   PICTURE: 큰 시계 + 하늘 위 날씨 카드
+   COLOUR/TYPE: 시간대 그라데이션, 흰 글씨, Pretendard
+   LAYOUT: 가운데 정렬 한 화면, 600px 아래에서 세로로 쌓임 */
+:root{--ink:#fff;--soft:rgba(255,255,255,.72);--glass:rgba(255,255,255,.14);--line:rgba(255,255,255,.28);
+--sky:linear-gradient(180deg,#2f6fd6 0%,#6fa8f0 55%,#bcd9f7 100%)}
+body[data-t=dawn]{--sky:linear-gradient(180deg,#3b4c8f 0%,#c77a9a 60%,#f4b88a 100%)}
+body[data-t=day]{--sky:linear-gradient(180deg,#1f63c9 0%,#5a9ae8 55%,#a9cdf3 100%)}
+body[data-t=dusk]{--sky:linear-gradient(180deg,#2a2f6b 0%,#a0527a 55%,#f08a5d 100%)}
+body[data-t=night]{--sky:linear-gradient(180deg,#05081a 0%,#121a3d 60%,#26305e 100%)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky) fixed;color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;transition:background 1s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vh,44px);padding:clamp(28px,5vh,64px) max(5vw,16px)}
+</style>
+</head>
+<body data-t="day">
+<div class="wrap">
+
+<style>
+.clock{text-align:center}
+.greet{font-size:18px;color:var(--soft);margin:0 0 4px}
+.time{font-size:clamp(64px,14vw,148px);font-weight:200;letter-spacing:-.03em;line-height:1;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time small{font-size:.32em;font-weight:300;color:var(--soft);margin-left:.15em;letter-spacing:0}
+.date{font-size:clamp(18px,2.4vw,22px);margin:12px 0 0;color:var(--soft)}
+</style>
+<section class="clock">
+  <p class="greet" id="greet">안녕하세요</p>
+  <h1 class="time" id="time">--:--<small id="sec">--</small></h1>
+  <p class="date" id="date"></p>
+</section>
+
+<style>
+.search{width:min(640px,100%)}
+.search form{display:flex;align-items:center;background:#fff;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 12px 40px rgba(0,0,30,.25)}
+.eng{border:0;background:#eef2f8;color:#1b2540;font:600 14px inherit;font-family:inherit;border-radius:999px;padding:0 14px;height:44px;cursor:pointer;white-space:nowrap}
+.search input{flex:1;border:0;outline:0;font:17px inherit;font-family:inherit;padding:0 14px;height:44px;color:#111;background:transparent}
+.go{border:0;background:#1b2540;color:#fff;border-radius:999px;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;flex:none}
+.eng:focus-visible,.go:focus-visible,.search input:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
+.hint{text-align:center;font-size:13px;color:var(--soft);margin:10px 0 0}
+</style>
+<section class="search">
+  <form id="sf" role="search">
+    <button type="button" class="eng" id="eng" title="검색 엔진 바꾸기">Google</button>
+    <input id="q" type="search" placeholder="검색어를 입력하세요" autocomplete="off" autofocus aria-label="검색어">
+    <button class="go" aria-label="검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  </form>
+  <p class="hint">왼쪽 버튼을 눌러 Google · Naver · Daum · YouTube로 바꿀 수 있어요</p>
+</section>
+
+<style>
+.wx{width:min(640px,100%);background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:22px 24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.wx-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wx-ico{font-size:0;width:64px;height:64px;flex:none}
+.wx-temp{font-size:52px;font-weight:300;line-height:1;white-space:nowrap}
+.wx-main{flex:1}
+.wx-desc{font-size:19px;font-weight:600;margin:0}
+.wx-meta{font-size:14px;color:var(--soft);margin:2px 0 0}
+.wx-loc{font-size:14px;color:var(--soft);text-align:right}
+.wx-loc button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:13px inherit;font-family:inherit;cursor:pointer;margin-top:6px;min-height:32px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.day{text-align:center;font-size:14px}
+.day b{display:block;font-weight:600}
+.day span{color:var(--soft);white-space:nowrap}
+.day svg{width:32px;height:32px;margin:4px auto;display:block}
+@media(max-width:600px){.wx-loc{text-align:left;width:100%}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.day:nth-child(n+4){display:none}}
+</style>
+<section class="wx" aria-live="polite">
+  <div class="wx-top">
+    <svg class="wx-ico" id="wico" viewBox="0 0 64 64"></svg>
+    <div class="wx-temp" id="wtemp">--°</div>
+    <div class="wx-main">
+      <p class="wx-desc" id="wdesc">날씨 불러오는 중…</p>
+      <p class="wx-meta" id="wmeta"></p>
+    </div>
+    <div class="wx-loc"><div id="wloc">위치 확인 중</div><button id="wre" type="button">새로고침</button></div>
+  </div>
+  <div class="days" id="days"></div>
+</section>
+
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DAYS=['일','월','화','수','목','금','토'];
+
+/* ---------- 시계 ---------- */
+function tick(){
+  const d=new Date(),h=d.getHours();
+  $('time').firstChild.nodeValue=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  $('sec').textContent=String(d.getSeconds()).padStart(2,'0');
+  $('date').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DAYS[d.getDay()]}요일`;
+  $('greet').textContent=h<5?'늦은 밤이에요, 푹 쉬세요':h<11?'좋은 아침이에요':h<14?'점심 맛있게 드세요':h<18?'좋은 오후예요':h<22?'편안한 저녁 되세요':'오늘 하루도 수고했어요';
+  document.body.dataset.t=h<5||h>=20?'night':h<8?'dawn':h<17?'day':'dusk';
+}
+tick();setInterval(tick,1000);
+
+/* ---------- 검색 ---------- */
+const ENG=[
+  ['Google','https://www.google.com/search?q='],
+  ['Naver','https://search.naver.com/search.naver?query='],
+  ['Daum','https://search.daum.net/search?q='],
+  ['YouTube','https://www.youtube.com/results?search_query=']
+];
+let ei=0;try{ei=+localStorage.getItem('eng')||0}catch(e){}
+if(!ENG[ei])ei=0;
+const showEng=()=>$('eng').textContent=ENG[ei][0];showEng();
+$('eng').addEventListener('click',()=>{ei=(ei+1)%ENG.length;showEng();try{localStorage.setItem('eng',ei)}catch(e){};$('q').focus()});
+$('sf').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('q').value.trim();if(!v)return;
+  location.href=ENG[ei][1]+encodeURIComponent(v);
+});
+
+/* ---------- 날씨 (Open-Meteo, 키 불필요) ---------- */
+const WMO={0:['맑음','sun'],1:['대체로 맑음','sun'],2:['구름 조금','pcloud'],3:['흐림','cloud'],45:['안개','fog'],48:['짙은 안개','fog'],
+51:['약한 이슬비','rain'],53:['이슬비','rain'],55:['강한 이슬비','rain'],56:['어는 이슬비','rain'],57:['어는 이슬비','rain'],
+61:['약한 비','rain'],63:['비','rain'],65:['강한 비','rain'],66:['어는 비','rain'],67:['어는 비','rain'],
+71:['약한 눈','snow'],73:['눈','snow'],75:['많은 눈','snow'],77:['싸락눈','snow'],
+80:['소나기','rain'],81:['소나기','rain'],82:['강한 소나기','rain'],85:['눈 소나기','snow'],86:['눈 소나기','snow'],
+95:['뇌우','storm'],96:['우박 동반 뇌우','storm'],99:['우박 동반 뇌우','storm']};
+function icon(k,night){
+  const sun=night?'<path d="M40 14a16 16 0 1 0 12 26A18 18 0 0 1 40 14z" fill="#f5f1c8"/>':'<circle cx="32" cy="30" r="12" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="3" stroke-linecap="round"><path d="M32 8v5M32 47v5M10 30h5M49 30h5M16 14l3.5 3.5M44.5 42.5 48 46M16 46l3.5-3.5M44.5 17.5 48 14"/></g>';
+  const cl=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M14 34h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 14 34z" fill="${c}"/></g>`;
+  const drops=c=>`<g stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M22 48l-3 7M32 48l-3 7M42 48l-3 7"/></g>`;
+  switch(k){
+    case 'sun':return sun;
+    case 'pcloud':return `<g transform="translate(-6 -6)">${sun}</g>`+cl(6,14,1,'#fff');
+    case 'cloud':return cl(4,6,1.05,'#e6ecf5');
+    case 'fog':return cl(4,2,1,'#e6ecf5')+'<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M12 46h40M18 54h28"/></g>';
+    case 'rain':return cl(4,2,1,'#dfe7f2')+drops('#8ec5ff');
+    case 'snow':return cl(4,2,1,'#f2f6fb')+'<g fill="#fff"><circle cx="22" cy="51" r="3"/><circle cx="32" cy="55" r="3"/><circle cx="42" cy="51" r="3"/></g>';
+    case 'storm':return cl(4,2,1,'#c9d3e2')+'<path d="M34 40l-8 12h7l-4 10 12-15h-7l4-7z" fill="#ffd34d"/>';
+  }return sun;
+}
+const SEOUL={lat:37.5665,lon:126.978,name:'서울 (기본값)'};
+async function load(p){
+  $('wloc').textContent=p.name;$('wdesc').textContent='날씨 불러오는 중…';
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`;
+  try{
+    const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();
+    const c=j.current,dl=j.daily,w=WMO[c.weather_code]||['알 수 없음','cloud'];
+    $('wico').innerHTML=icon(w[1],!c.is_day);
+    $('wtemp').textContent=Math.round(c.temperature_2m)+'°';
+    $('wdesc').textContent=w[0];
+    $('wmeta').textContent=`체감 ${Math.round(c.apparent_temperature)}° · 최고 ${Math.round(dl.temperature_2m_max[0])}° / 최저 ${Math.round(dl.temperature_2m_min[0])}° · 습도 ${c.relative_humidity_2m}% · 바람 ${(c.wind_speed_10m/3.6).toFixed(1)}m/s`;
+    $('days').innerHTML=dl.time.map((t,i)=>{
+      const [y,m,d]=t.split('-').map(Number),dt=new Date(y,m-1,d),ww=WMO[dl.weather_code[i]]||['','cloud'];
+      return `<div class="day"><b>${i?DAYS[dt.getDay()]:'오늘'}</b><svg viewBox="0 0 64 64">${icon(ww[1],false)}</svg><span>${Math.round(dl.temperature_2m_max[i])}° / ${Math.round(dl.temperature_2m_min[i])}°</span><br><span>☂ ${dl.precipitation_probability_max[i]??0}%</span></div>`;
+    }).join('');
+  }catch(e){
+    $('wdesc').textContent='날씨를 불러오지 못했어요';
+    $('wmeta').textContent='인터넷 연결을 확인한 뒤 새로고침을 눌러 주세요.';
+  }
+}
+function locate(){
+  if(!navigator.geolocation){load(SEOUL);return}
+  navigator.geolocation.getCurrentPosition(
+    p=>load({lat:p.coords.latitude.toFixed(3),lon:p.coords.longitude.toFixed(3),name:'현재 위치'}),
+    ()=>load(SEOUL),{timeout:6000,maximumAge:1800000});
+}
+$('wre').addEventListener('click',locate);
+locate();
+setInterval(locate,30*60*1000);
+}
+</script>
+</body>
+</html>
